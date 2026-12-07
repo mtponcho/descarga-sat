@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: descarga-sat-api
 spec:
-  replicas: 1
+  replicas: 4 
   selector:
     matchLabels:
       app: descarga-sat-api
@@ -12,6 +12,14 @@ spec:
       labels:
         app: descarga-sat-api
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          nodeTaintsPolicy: Honor
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: descarga-sat-api
       containers:
         - name: api
           image: clavetorres/descarga-sat:v1.0.0
