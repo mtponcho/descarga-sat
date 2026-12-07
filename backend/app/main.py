@@ -8,6 +8,15 @@ from app.db.database import Base
 
 Base.metadata.create_all(bind=engine)
 
+
+import os
+
+@app.middleware("http")
+async def identify_pod(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Pod-Name"] = os.getenv("POD_NAME", "unknown")
+    return response
+
 app = FastAPI(
     title="Descarga SAT API",
     version="0.1.0",
